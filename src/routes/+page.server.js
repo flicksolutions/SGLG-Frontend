@@ -56,9 +56,11 @@ export async function load({ parent }) {
 			...i.translations?.[0] //but also replace any translatable fields with the translated ones.
 		};
 		if (i.references[0]?.entities_related_id?.title) {
-			cleanItem.title = m[`${i.itemtype.directory}_title`]({
-				title: i.references[0].entities_related_id.title
-			});
+			const type = i.itemtype.directory;
+			cleanItem.title =
+				type === 'event' || type === 'publications'
+					? m[type]({ count: 1 })
+					: m[`${type}_title`]({ title: i.references[0].entities_related_id.title });
 			cleanItem.internal = i.references[0].entities_related_id.internal;
 		}
 		return cleanItem;
